@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import MStripe from '../components/MStripe.astro';
 ---
 
-<Layout title="M TRACK | THE ULTIMATE TODO MANAGER">
+<Layout title="TODO LIST APP | THE ULTIMATE TODO MANAGER">
 	<Header />
 
 	<main class="flex-grow bg-canvas">
@@ -31,7 +31,7 @@ import MStripe from '../components/MStripe.astro';
 						M PERFORMANCE CALIBRATION
 					</div>
 					<h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-primary-white leading-none uppercase max-w-3xl">
-						M PERFORMANCE<br />TODO TRACKER.
+						TODO LIST APP.
 					</h1>
 					<p class="font-body text-body-strong font-light text-base md:text-lg mt-4 max-w-xl leading-relaxed">
 						Optimize your workflow with our motorsport-inspired dashboard. Keep track of your daily tasks, set deadlines, and monitor real-time completion logs.
@@ -919,7 +919,7 @@ import MStripe from '../components/MStripe.astro';
 				const url = URL.createObjectURL(blob);
 				const a = document.createElement('a');
 				a.href = url;
-				a.download = `m-track-backup-${new Date().toISOString().split('T')[0]}.json`;
+				a.download = `todo-list-app-backup-${new Date().toISOString().split('T')[0]}.json`;
 				a.click();
 				URL.revokeObjectURL(url);
 			});
