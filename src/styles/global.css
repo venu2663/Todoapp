@@ -13,7 +13,17 @@
   --color-muted: #7e7e7e;
   --color-hairline: #3c3c3c;
   --color-hairline-strong: #262626;
-  
+
+  --color-canvas-light: #ffffff;
+  --color-surface-card-light: #f0f0f0;
+  --color-surface-elevated-light: #e4e4e4;
+  --color-surface-soft-light: #f8f8f8;
+  --color-primary-black: #000000;
+  --color-body-light: #444444;
+  --color-body-strong-light: #1a1a1a;
+  --color-muted-light: #999999;
+  --color-hairline-light: #d0d0d0;
+
   --color-m-blue-light: #0066b1;
   --color-m-blue-dark: #1c69d4;
   --color-m-red: #e22718;
@@ -27,6 +37,27 @@
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.light-mode {
+  --color-canvas: var(--color-canvas-light);
+  --color-surface-card: var(--color-surface-card-light);
+  --color-surface-elevated: var(--color-surface-elevated-light);
+  --color-surface-soft: var(--color-surface-soft-light);
+  --color-primary-white: var(--color-primary-black);
+  --color-ink: var(--color-primary-black);
+  --color-body: var(--color-body-light);
+  --color-body-strong: var(--color-body-strong-light);
+  --color-muted: var(--color-muted-light);
+  --color-hairline: var(--color-hairline-light);
+  --color-hairline-strong: var(--color-surface-elevated-light);
+  color-scheme: light;
+}
+
+.light-mode .bg-black,
+.light-mode .bg-black * {
+  --color-primary-white: #ffffff;
+  --color-ink: #ffffff;
 }
 
 @layer base {

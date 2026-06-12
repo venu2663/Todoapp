@@ -255,6 +255,107 @@ import MStripe from '../components/MStripe.astro';
 				</div>
 			</div>
 		</section>
+
+		<!-- Section 4: Settings Panel -->
+		<section id="settings" class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 scroll-mt-20">
+			<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+				<div>
+					<span class="font-display text-xs tracking-[2px] text-m-blue-light font-bold">CALIBRATION</span>
+					<h2 class="font-display text-3xl md:text-4xl font-bold text-primary-white uppercase">SETTINGS</h2>
+				</div>
+				<span id="settings-version" class="text-xs font-mono text-muted tracking-wider self-start md:self-auto">CONFIG v1.0</span>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+				<!-- APPEARANCE -->
+				<div class="bg-surface-card border border-hairline p-6 md:p-8">
+					<div class="flex items-center space-x-2 -skew-x-20 mb-6">
+						<div class="w-1 h-4 bg-m-blue-light"></div>
+						<div class="w-1 h-4 bg-m-blue-dark"></div>
+						<div class="w-1 h-4 bg-m-red"></div>
+						<h3 class="font-display text-lg tracking-[1.5px] uppercase font-bold text-primary-white ml-2">APPEARANCE</h3>
+					</div>
+
+					<div class="space-y-6">
+						<!-- Dark/Light Mode Toggle -->
+						<div class="flex items-center justify-between">
+							<div>
+								<p class="font-display text-sm tracking-[1px] uppercase text-primary-white font-bold">DISPLAY MODE</p>
+								<p class="text-xs text-muted font-light mt-1">Switch between dark and light interface</p>
+							</div>
+							<button id="mode-toggle" class="relative w-16 h-8 border border-hairline transition-colors cursor-pointer flex-shrink-0" aria-label="Toggle display mode">
+								<span id="mode-thumb" class="absolute top-0.5 left-0.5 w-7 h-7 bg-primary-white transition-all duration-300"></span>
+								<span class="absolute inset-0 flex items-center justify-between px-2 text-[9px] font-display font-bold tracking-wider uppercase pointer-events-none">
+									<span class="text-muted">D</span>
+									<span class="text-muted">L</span>
+								</span>
+							</button>
+						</div>
+
+						<!-- Animations Toggle -->
+						<div class="flex items-center justify-between">
+							<div>
+								<p class="font-display text-sm tracking-[1px] uppercase text-primary-white font-bold">ANIMATIONS</p>
+								<p class="text-xs text-muted font-light mt-1">Enable motion effects and transitions</p>
+							</div>
+							<button id="anim-toggle" class="relative w-16 h-8 border border-hairline transition-colors cursor-pointer flex-shrink-0" aria-label="Toggle animations">
+								<span id="anim-thumb" class="absolute top-0.5 left-0.5 w-7 h-7 bg-primary-white transition-all duration-300"></span>
+								<span class="absolute inset-0 flex items-center justify-between px-2 text-[9px] font-display font-bold tracking-wider uppercase pointer-events-none">
+									<span class="text-muted">ON</span>
+									<span class="text-muted">OFF</span>
+								</span>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- DATA MANAGEMENT -->
+				<div class="bg-surface-card border border-hairline p-6 md:p-8">
+					<div class="flex items-center space-x-2 -skew-x-20 mb-6">
+						<div class="w-1 h-4 bg-m-blue-light"></div>
+						<div class="w-1 h-4 bg-m-blue-dark"></div>
+						<div class="w-1 h-4 bg-m-red"></div>
+						<h3 class="font-display text-lg tracking-[1.5px] uppercase font-bold text-primary-white ml-2">DATA MANAGEMENT</h3>
+					</div>
+
+					<div class="space-y-6">
+						<!-- Export -->
+						<div class="flex items-center justify-between">
+							<div>
+								<p class="font-display text-sm tracking-[1px] uppercase text-primary-white font-bold">EXPORT DATA</p>
+								<p class="text-xs text-muted font-light mt-1">Download all tasks as JSON backup</p>
+							</div>
+							<button id="export-btn" class="font-display text-xs tracking-[1.5px] uppercase font-bold px-4 py-2.5 border border-hairline text-primary-white hover:bg-primary-white hover:text-canvas transition-all cursor-pointer">
+								EXPORT
+							</button>
+						</div>
+
+						<!-- Import -->
+						<div class="flex items-center justify-between">
+							<div>
+								<p class="font-display text-sm tracking-[1px] uppercase text-primary-white font-bold">IMPORT DATA</p>
+								<p class="text-xs text-muted font-light mt-1">Restore tasks from a JSON file</p>
+							</div>
+							<label class="font-display text-xs tracking-[1.5px] uppercase font-bold px-4 py-2.5 border border-hairline text-primary-white hover:bg-primary-white hover:text-canvas transition-all cursor-pointer">
+								IMPORT
+								<input type="file" id="import-input" accept=".json" class="hidden" />
+							</label>
+						</div>
+
+						<!-- Clear All Data -->
+						<div class="flex items-center justify-between pt-4 border-t border-hairline">
+							<div>
+								<p class="font-display text-sm tracking-[1px] uppercase text-m-red font-bold">CLEAR ALL DATA</p>
+								<p class="text-xs text-muted font-light mt-1">Permanently remove all tasks and reset</p>
+							</div>
+							<button id="clear-all-btn" class="font-display text-xs tracking-[1.5px] uppercase font-bold px-4 py-2.5 border border-m-red/50 text-m-red hover:bg-m-red hover:text-primary-white transition-all cursor-pointer">
+								CLEAR ALL
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
 
 	<!-- Footer -->
@@ -761,6 +862,116 @@ import MStripe from '../components/MStripe.astro';
 				updateTelemetry();
 				renderTasks();
 			}, 10000);
+
+			// ----------------------------------------------------
+			// 4. Settings Panel
+			// ----------------------------------------------------
+			
+			// DOM refs
+			const modeToggle = document.getElementById('mode-toggle');
+			const modeThumb = document.getElementById('mode-thumb');
+			const animToggle = document.getElementById('anim-toggle');
+			const animThumb = document.getElementById('anim-thumb');
+			const exportBtn = document.getElementById('export-btn');
+			const importInput = document.getElementById('import-input');
+			const clearAllBtn = document.getElementById('clear-all-btn');
+
+			// Load saved preferences
+			let isLightMode = localStorage.getItem('m-light-mode') === 'true';
+			let animationsEnabled = localStorage.getItem('m-animations') !== 'false';
+
+			function applyMode() {
+				if (isLightMode) {
+					document.documentElement.classList.add('light-mode');
+					modeThumb.style.transform = 'translateX(32px)';
+				} else {
+					document.documentElement.classList.remove('light-mode');
+					modeThumb.style.transform = 'translateX(0)';
+				}
+			}
+
+			function applyAnimations() {
+				if (animationsEnabled) {
+					document.body.classList.remove('reduce-motion');
+					animThumb.style.transform = 'translateX(0)';
+				} else {
+					document.body.classList.add('reduce-motion');
+					animThumb.style.transform = 'translateX(32px)';
+				}
+			}
+
+			modeToggle.addEventListener('click', () => {
+				isLightMode = !isLightMode;
+				localStorage.setItem('m-light-mode', isLightMode);
+				applyMode();
+			});
+
+			animToggle.addEventListener('click', () => {
+				animationsEnabled = !animationsEnabled;
+				localStorage.setItem('m-animations', animationsEnabled);
+				applyAnimations();
+			});
+
+			// Export data
+			exportBtn.addEventListener('click', () => {
+				const data = JSON.stringify(tasks, null, 2);
+				const blob = new Blob([data], { type: 'application/json' });
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement('a');
+				a.href = url;
+				a.download = `m-track-backup-${new Date().toISOString().split('T')[0]}.json`;
+				a.click();
+				URL.revokeObjectURL(url);
+			});
+
+			// Import data
+			importInput.addEventListener('change', (e) => {
+				const file = e.target.files[0];
+				if (!file) return;
+				const reader = new FileReader();
+				reader.onload = (event) => {
+					try {
+						const imported = JSON.parse(event.target.result);
+						if (!Array.isArray(imported)) throw new Error('Invalid format');
+						if (imported.length === 0 || confirm(`Replace all current tasks with ${imported.length} imported tasks?`)) {
+							tasks = imported;
+							saveTasks();
+							renderTasks();
+						}
+					} catch {
+						alert('Invalid JSON file. Please select a valid task backup.');
+					}
+				};
+				reader.readAsText(file);
+				importInput.value = '';
+			});
+
+			// Clear all data
+			clearAllBtn.addEventListener('click', () => {
+				if (confirm('WARNING: This will permanently delete all tasks. Are you sure?')) {
+					tasks = [];
+					saveTasks();
+					renderTasks();
+				}
+			});
+
+			// Add reduce-motion CSS
+			const style = document.createElement('style');
+			style.textContent = `
+				body.reduce-motion *,
+				body.reduce-motion *::before,
+				body.reduce-motion *::after {
+					animation-duration: 0s !important;
+					animation-delay: 0s !important;
+					transition-duration: 0s !important;
+					transition-delay: 0s !important;
+				}
+			`;
+			document.head.appendChild(style);
+
+			// Apply saved settings on boot
+			applyMode();
+			applyAnimations();
 
 			// Render and calculate telemetry on boot
 			updateTelemetry();
