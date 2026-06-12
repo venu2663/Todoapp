@@ -1,11 +1,707 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MStripe from '../components/MStripe.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="M TRACK | THE ULTIMATE TODO MANAGER">
+	<Header />
+
+	<main class="flex-grow bg-canvas">
+		<!-- Section 1: Hero Editorial Band -->
+		<section class="relative w-full h-[380px] md:h-[480px] bg-black flex items-center justify-start overflow-hidden border-b border-hairline">
+			<!-- Background Image overlay with gradients -->
+			<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-700 opacity-70" style="background-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.35) 100%), url('/hero_car.png');">
+				<!-- Carbon-fiber textured fallback overlay -->
+				<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_0%,rgba(0,0,0,0.8)_100%)] mix-blend-overlay opacity-80" style="background-image: linear-gradient(45deg, #050505 25%, transparent 25%), linear-gradient(-45deg, #050505 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #050505 75%), linear-gradient(-45deg, transparent 75%, #050505 75%); background-size: 8px 8px;"></div>
+			</div>
+
+			<!-- Brand Accent Line (vertical tricolor stripe) -->
+			<div class="absolute left-0 top-0 bottom-0 w-[4px] flex flex-col z-10">
+				<div class="h-1/3 bg-m-blue-light"></div>
+				<div class="h-1/3 bg-m-blue-dark"></div>
+				<div class="h-1/3 bg-m-red"></div>
+			</div>
+
+			<!-- Editorial Content -->
+			<div class="max-w-7xl mx-auto w-full px-4 md:px-6 z-10 py-16 flex flex-col justify-between h-full">
+				<div>
+					<div class="inline-block bg-m-red text-primary-white font-display text-xs font-bold tracking-[2px] px-2.5 py-1 mb-6">
+						M PERFORMANCE CALIBRATION
+					</div>
+					<h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-primary-white leading-none uppercase max-w-3xl">
+						M PERFORMANCE<br />TODO TRACKER.
+					</h1>
+					<p class="font-body text-body-strong font-light text-base md:text-lg mt-4 max-w-xl leading-relaxed">
+						Optimize your workflow with our motorsport-inspired dashboard. Keep track of your daily tasks, set priorities, and monitor completion metrics.
+					</p>
+				</div>
+				<div>
+					<a href="#task-configurator" class="inline-flex items-center justify-center bg-transparent border border-primary-white text-primary-white font-display text-xs font-bold tracking-[1.5px] px-8 py-4 uppercase hover:bg-primary-white hover:text-canvas transition-all duration-300 select-none">
+						ADD NEW TASK &rarr;
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 2: Telemetry Dashboard & Configurator Grid -->
+		<section id="dashboard" class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
+			
+			<!-- SECTION TITLE -->
+			<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+				<div>
+					<span class="font-display text-xs tracking-[2px] text-m-blue-light font-bold">REAL-TIME PROGRESS</span>
+					<h2 class="font-display text-3xl md:text-4xl font-bold text-primary-white uppercase">PERFORMANCE DASHBOARD</h2>
+				</div>
+				<span class="text-xs font-mono text-muted tracking-wider self-start md:self-auto">SYSTEM STATUS: CALIBRATED</span>
+			</div>
+
+			<!-- TELEMETRY CELLS -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 select-none">
+				<!-- Completion Spec Cell -->
+				<div class="bg-surface-soft border border-hairline p-6 flex flex-col justify-between min-h-[140px] relative transition-all hover:border-muted">
+					<div class="font-display text-xs tracking-[1.5px] text-muted uppercase">COMPLETION RATE</div>
+					<div id="telemetry-speed" class="font-display text-4xl md:text-5xl font-bold text-primary-white mt-4">0%</div>
+					<div class="w-full bg-hairline h-1 mt-3 overflow-hidden">
+						<div id="telemetry-speed-bar" class="h-full bg-m-blue-dark transition-all duration-500" style="width: 0%"></div>
+					</div>
+				</div>
+
+				<!-- Active Load Spec Cell -->
+				<div class="bg-surface-soft border border-hairline p-6 flex flex-col justify-between min-h-[140px] transition-all hover:border-muted">
+					<div class="font-display text-xs tracking-[1.5px] text-muted uppercase">PENDING TASKS</div>
+					<div id="telemetry-active" class="font-display text-4xl md:text-5xl font-bold text-primary-white mt-4">0</div>
+					<div class="text-[11px] text-body font-light mt-3">ACTIVE IN BACKLOG</div>
+				</div>
+
+				<!-- Completed Spec Cell -->
+				<div class="bg-surface-soft border border-hairline p-6 flex flex-col justify-between min-h-[140px] transition-all hover:border-muted">
+					<div class="font-display text-xs tracking-[1.5px] text-muted uppercase">COMPLETED TASKS</div>
+					<div id="telemetry-completed" class="font-display text-4xl md:text-5xl font-bold text-primary-white mt-4">0</div>
+					<div class="text-[11px] text-body font-light mt-3">TASKS ARCHIVED</div>
+				</div>
+
+				<!-- Status/Redline Spec Cell -->
+				<div id="redline-cell" class="bg-surface-soft border border-hairline p-6 flex flex-col justify-between min-h-[140px] transition-all">
+					<div class="font-display text-xs tracking-[1.5px] text-muted uppercase">ALERT MONITOR</div>
+					<div id="telemetry-status" class="font-display text-3xl md:text-4xl font-bold text-m-blue-light mt-4 uppercase">NORMAL</div>
+					<div id="telemetry-status-sub" class="text-[11px] text-body font-light mt-3">SYSTEM STATE OK</div>
+				</div>
+			</div>
+
+			<!-- CONFIGURATOR & LOGS SECTION -->
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+				
+				<!-- LEFT: TASK CONFIGURATOR FORM (4 Cols) -->
+				<div id="task-configurator" class="lg:col-span-5 bg-surface-card border border-hairline p-6 md:p-8">
+					<div class="flex items-center space-x-2 -skew-x-20 mb-6">
+						<div class="w-1 h-4 bg-m-blue-light"></div>
+						<div class="w-1 h-4 bg-m-blue-dark"></div>
+						<div class="w-1 h-4 bg-m-red"></div>
+						<h3 class="font-display text-lg tracking-[1.5px] uppercase font-bold text-primary-white ml-2">CREATE NEW TASK</h3>
+					</div>
+
+					<form id="add-task-form" class="space-y-6">
+						<!-- Title Input -->
+						<div class="space-y-2">
+							<label for="task-title" class="block font-display text-xs tracking-[1.5px] uppercase text-body-strong font-bold">TASK TITLE</label>
+							<input 
+								type="text" 
+								id="task-title" 
+								placeholder="ENTER TASK TITLE..." 
+								class="w-full bg-canvas text-primary-white font-body font-light text-sm px-4 py-3 border border-hairline focus:border-primary-white focus:outline-none transition-colors rounded-none placeholder:text-muted" 
+								required 
+							/>
+						</div>
+
+						<!-- Category Selection -->
+						<div class="space-y-2">
+							<label class="block font-display text-xs tracking-[1.5px] uppercase text-body-strong font-bold">CATEGORY</label>
+							<div class="grid grid-cols-2 gap-2">
+								<button type="button" data-category="WORK" class="category-btn border border-hairline py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-primary-white active:bg-surface-elevated">
+									WORK
+								</button>
+								<button type="button" data-category="PERSONAL" class="category-btn border border-hairline py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-primary-white active:bg-surface-elevated">
+									PERSONAL
+								</button>
+								<button type="button" data-category="STUDY" class="category-btn border border-hairline py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-primary-white active:bg-surface-elevated">
+									STUDY
+								</button>
+								<button type="button" data-category="URGENT" class="category-btn border border-hairline py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-primary-white active:bg-surface-elevated">
+									URGENT
+								</button>
+							</div>
+							<input type="hidden" id="selected-category" value="WORK" />
+						</div>
+
+						<!-- Priority (Drive Mode) Selection -->
+						<div class="space-y-2">
+							<label class="block font-display text-xs tracking-[1.5px] uppercase text-body-strong font-bold">PRIORITY MODE</label>
+							<div class="grid grid-cols-3 gap-2">
+								<button type="button" data-priority="STANDARD" class="priority-btn border border-hairline py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-primary-white">
+									STANDARD
+								</button>
+								<button type="button" data-priority="HIGH" class="priority-btn border border-m-blue-light/30 py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-m-blue-dark">
+									HIGH
+								</button>
+								<button type="button" data-priority="URGENT" class="priority-btn border border-m-red/30 py-2.5 text-xs font-display tracking-[1px] uppercase font-bold transition-all text-muted hover:text-m-red">
+									URGENT
+								</button>
+							</div>
+							<input type="hidden" id="selected-priority" value="STANDARD" />
+						</div>
+
+						<!-- Estimated Lap Time -->
+						<div class="space-y-2">
+							<div class="flex justify-between items-center">
+								<label for="task-time" class="font-display text-xs tracking-[1.5px] uppercase text-body-strong font-bold">ESTIMATED DURATION</label>
+								<span id="time-display" class="font-display text-sm font-bold text-primary-white">30 MIN</span>
+							</div>
+							<input 
+								type="range" 
+								id="task-time" 
+								min="15" 
+								max="240" 
+								step="15" 
+								value="30" 
+								class="w-full h-1 bg-hairline rounded-none appearance-none cursor-pointer accent-m-red" 
+							/>
+							<div class="flex justify-between text-[10px] text-muted font-mono">
+								<span>15M</span>
+								<span>1H</span>
+								<span>2H</span>
+								<span>3H</span>
+								<span>4H</span>
+							</div>
+						</div>
+
+						<!-- Submit Button -->
+						<button 
+							type="submit" 
+							class="w-full bg-primary-white hover:bg-m-red text-canvas hover:text-primary-white font-display text-sm tracking-[1.5px] uppercase font-bold py-4 border border-transparent transition-all duration-300 rounded-none cursor-pointer"
+						>
+							ADD TASK
+						</button>
+					</form>
+				</div>
+
+				<!-- RIGHT: FASTLANE BOARD (7 Cols) -->
+				<div id="active-board" class="lg:col-span-7 space-y-6">
+					
+					<!-- FILTER BAR & SEARCH -->
+					<div class="bg-surface-card border border-hairline p-4 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+						<!-- Search bar -->
+						<div class="relative w-full md:w-60">
+							<input 
+								type="text" 
+								id="search-input" 
+								placeholder="SEARCH TASKS..." 
+								class="w-full bg-canvas text-primary-white font-body font-light text-xs px-3 py-2.5 border border-hairline focus:border-primary-white focus:outline-none transition-colors rounded-none placeholder:text-muted" 
+							/>
+						</div>
+						
+						<!-- Filter Tabs -->
+						<div class="flex flex-wrap gap-2">
+							<button data-filter="ALL" class="filter-tab-btn font-display text-xs tracking-[1px] uppercase font-bold px-3 py-1.5 transition-all text-primary-white border-b-2 border-primary-white">
+								ALL
+							</button>
+							<button data-filter="WORK" class="filter-tab-btn font-display text-xs tracking-[1px] uppercase font-bold px-3 py-1.5 transition-all text-muted hover:text-primary-white border-b-2 border-transparent">
+								WORK
+							</button>
+							<button data-filter="PERSONAL" class="filter-tab-btn font-display text-xs tracking-[1px] uppercase font-bold px-3 py-1.5 transition-all text-muted hover:text-primary-white border-b-2 border-transparent">
+								PERSONAL
+							</button>
+							<button data-filter="STUDY" class="filter-tab-btn font-display text-xs tracking-[1px] uppercase font-bold px-3 py-1.5 transition-all text-muted hover:text-primary-white border-b-2 border-transparent">
+								STUDY
+							</button>
+							<button data-filter="URGENT" class="filter-tab-btn font-display text-xs tracking-[1px] uppercase font-bold px-3 py-1.5 transition-all text-muted hover:text-primary-white border-b-2 border-transparent">
+								URGENT
+							</button>
+						</div>
+					</div>
+
+					<!-- TASK BOARD CONTAINER -->
+					<div class="space-y-4">
+						<!-- Sorting Info -->
+						<div class="flex justify-between items-center text-[10px] text-muted tracking-wider font-mono">
+							<span>SHOWING: <span id="item-count">0</span> TASK ENTRIES</span>
+							<span>SORTED BY: PRIORITY (URGENT &rarr; STANDARD)</span>
+						</div>
+
+						<!-- Task List (Dynamic) -->
+						<div id="task-list" class="space-y-3">
+							<!-- Dynamic JavaScript injection here -->
+							<div class="border border-dashed border-hairline p-12 text-center select-none bg-surface-soft">
+								<p class="font-display text-sm tracking-[1.5px] uppercase text-muted font-bold">NO ACTIVE TASKS</p>
+								<p class="text-xs text-muted mt-2 font-light">Use the task form on the left to add your first task.</p>
+							</div>
+						</div>
+					</div>
+					
+					<!-- CLEAR ALL BOARD affiliate button -->
+					<div class="flex justify-end pt-2">
+						<button id="clear-completed-btn" class="font-display text-xs tracking-[1.5px] uppercase font-bold text-muted hover:text-m-red transition-colors cursor-pointer">
+							CLEAR COMPLETED TASKS &times;
+						</button>
+					</div>
+
+				</div>
+			</div>
+		</section>
+		
+		<!-- Section 3: Pre-Footer Drive Band -->
+		<section class="relative bg-black w-full py-24 border-t border-hairline select-none overflow-hidden">
+			<!-- Background graphic overlay -->
+			<div class="absolute inset-0 z-0 bg-cover bg-center opacity-30" style="background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('/hero_car.png');"></div>
+			<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-m-blue-dark/5 blur-3xl"></div>
+			
+			<div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10 text-center">
+				<h3 class="font-display text-3xl md:text-5xl font-bold tracking-tight text-primary-white uppercase mb-4">
+					FEEL THE DYNAMICS OF PROGRESS.
+				</h3>
+				<p class="font-body text-body font-light text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+					Each task completed accelerates your completion rate. Complete all tasks in your active backlog to clear the redline alerts.
+				</p>
+				<div class="flex justify-center">
+					<div class="h-1 w-24 bg-gradient-to-r from-m-blue-light via-m-blue-dark to-m-red"></div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<Footer />
+
+	<!-- Client script to control application telemetry and interactions -->
+	<script is:inline>
+		document.addEventListener('DOMContentLoaded', () => {
+			// DOM Elements
+			const taskForm = document.getElementById('add-task-form');
+			const taskTitleInput = document.getElementById('task-title');
+			const categoryInput = document.getElementById('selected-category');
+			const priorityInput = document.getElementById('selected-priority');
+			const timeRangeInput = document.getElementById('task-time');
+			const timeDisplay = document.getElementById('time-display');
+			
+			const searchInput = document.getElementById('search-input');
+			const taskListContainer = document.getElementById('task-list');
+			const itemCountLabel = document.getElementById('item-count');
+			const clearCompletedBtn = document.getElementById('clear-completed-btn');
+
+			// Configurator Radio Buttons
+			const categoryBtns = document.querySelectorAll('.category-btn');
+			const priorityBtns = document.querySelectorAll('.priority-btn');
+			
+			// Filter Buttons
+			const filterBtns = document.querySelectorAll('.filter-tab-btn');
+
+			// Telemetry Counters
+			const telemetrySpeed = document.getElementById('telemetry-speed');
+			const telemetrySpeedBar = document.getElementById('telemetry-speed-bar');
+			const telemetryActive = document.getElementById('telemetry-active');
+			const telemetryCompleted = document.getElementById('telemetry-completed');
+			const telemetryStatus = document.getElementById('telemetry-status');
+			const telemetryStatusSub = document.getElementById('telemetry-status-sub');
+			const redlineCell = document.getElementById('redline-cell');
+
+			const headerCompletion = document.getElementById('header-completion');
+			const headerActiveCount = document.getElementById('header-active-count');
+
+			// State variables
+			let tasks = JSON.parse(localStorage.getItem('m-tasks')) || [];
+			let activeCategoryFilter = 'ALL';
+			let searchQuery = '';
+
+			// ----------------------------------------------------
+			// 1. Initial Calibrations and UI state setup
+			// ----------------------------------------------------
+			
+			// Handle Time Range Display
+			timeRangeInput.addEventListener('input', (e) => {
+				const value = e.target.value;
+				if (value >= 60) {
+					const hours = Math.floor(value / 60);
+					const mins = value % 60;
+					timeDisplay.textContent = `${hours} H ${mins > 0 ? mins + ' MIN' : ''}`;
+				} else {
+					timeDisplay.textContent = `${value} MIN`;
+				}
+			});
+
+			// Setup Configurator Category Selection
+			categoryBtns.forEach(btn => {
+				const cat = btn.getAttribute('data-category');
+				
+				// Highlight default selected (WORK)
+				if (cat === categoryInput.value) {
+					btn.classList.add('bg-primary-white', 'text-canvas');
+					btn.classList.remove('text-muted');
+				}
+
+				btn.addEventListener('click', () => {
+					categoryBtns.forEach(b => {
+						b.classList.remove('bg-primary-white', 'text-canvas');
+						b.classList.add('text-muted');
+					});
+					btn.classList.add('bg-primary-white', 'text-canvas');
+					btn.classList.remove('text-muted');
+					categoryInput.value = cat;
+				});
+			});
+
+			// Setup Configurator Priority Selection
+			priorityBtns.forEach(btn => {
+				const pri = btn.getAttribute('data-priority');
+				
+				// Highlight default selected (STANDARD)
+				if (pri === priorityInput.value) {
+					applyPriorityBtnActiveStyle(btn, pri);
+				}
+
+				btn.addEventListener('click', () => {
+					priorityBtns.forEach(b => {
+						const p = b.getAttribute('data-priority');
+						b.classList.remove('bg-canvas', 'text-primary-white', 'bg-m-blue-light', 'bg-m-red');
+						b.classList.add('text-muted');
+						if (p === 'HIGH') {
+							b.className = b.className.replace('border-m-blue-light', 'border-m-blue-light/30');
+						} else if (p === 'URGENT') {
+							b.className = b.className.replace('border-m-red', 'border-m-red/30');
+						}
+					});
+					applyPriorityBtnActiveStyle(btn, pri);
+					priorityInput.value = pri;
+				});
+			});
+
+			function applyPriorityBtnActiveStyle(btn, priority) {
+				btn.classList.remove('text-muted');
+				btn.classList.add('text-primary-white');
+				if (priority === 'STANDARD') {
+					btn.classList.add('bg-surface-elevated');
+				} else if (priority === 'HIGH') {
+					btn.classList.add('bg-m-blue-light');
+					btn.className = btn.className.replace('border-m-blue-light/30', 'border-m-blue-light');
+				} else if (priority === 'URGENT') {
+					btn.classList.add('bg-m-red');
+					btn.className = btn.className.replace('border-m-red/30', 'border-m-red');
+				}
+			}
+
+			// Setup Tab Filtration
+			filterBtns.forEach(btn => {
+				btn.addEventListener('click', () => {
+					filterBtns.forEach(b => {
+						b.classList.remove('text-primary-white', 'border-primary-white');
+						b.classList.add('text-muted', 'border-transparent');
+					});
+					btn.classList.add('text-primary-white', 'border-primary-white');
+					btn.classList.remove('text-muted', 'border-transparent');
+					activeCategoryFilter = btn.getAttribute('data-filter');
+					renderTasks();
+				});
+			});
+
+			// Handle Search
+			searchInput.addEventListener('input', (e) => {
+				searchQuery = e.target.value.toLowerCase().trim();
+				renderTasks();
+			});
+
+			// Clear Completed Tasks
+			clearCompletedBtn.addEventListener('click', () => {
+				tasks = tasks.filter(t => !t.completed);
+				saveTasks();
+				renderTasks();
+			});
+
+			// ----------------------------------------------------
+			// 2. Data Management and Save/Load
+			// ----------------------------------------------------
+			
+			function saveTasks() {
+				localStorage.setItem('m-tasks', JSON.stringify(tasks));
+				updateTelemetry();
+			}
+
+			function updateTelemetry() {
+				const total = tasks.length;
+				const completed = tasks.filter(t => t.completed).length;
+				const active = total - completed;
+				const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+				// Update Telemetry Panel texts
+				telemetrySpeed.textContent = `${completionRate}%`;
+				telemetrySpeedBar.style.width = `${completionRate}%`;
+				telemetryActive.textContent = active;
+				telemetryCompleted.textContent = completed;
+				
+				// Header counters
+				headerCompletion.textContent = `${completionRate}%`;
+				headerActiveCount.textContent = active;
+
+				// Check Redline Threshold (If there are active URGENT priority tasks)
+				const hasActiveUrgentTasks = tasks.some(t => !t.completed && t.priority === 'URGENT');
+
+				if (hasActiveUrgentTasks) {
+					telemetryStatus.textContent = 'REDLINE WARNING';
+					telemetryStatus.classList.remove('text-m-blue-light', 'text-primary-white');
+					telemetryStatus.classList.add('text-m-red', 'animate-pulse');
+					telemetryStatusSub.textContent = 'URGENT TASKS PENDING';
+					telemetryStatusSub.classList.add('text-m-red', 'font-bold');
+					redlineCell.classList.add('redline-active', 'border-m-red');
+					redlineCell.className = redlineCell.className.replace('border-hairline', '');
+					headerActiveCount.classList.add('text-m-red', 'animate-pulse');
+				} else {
+					telemetryStatus.textContent = 'NORMAL';
+					telemetryStatus.classList.add('text-m-blue-light');
+					telemetryStatus.classList.remove('text-m-red', 'animate-pulse');
+					telemetryStatusSub.textContent = 'SYSTEM STATE OK';
+					telemetryStatusSub.classList.remove('text-m-red', 'font-bold');
+					redlineCell.classList.remove('redline-active', 'border-m-red');
+					redlineCell.className = redlineCell.className.replace('border-m-red', 'border-hairline');
+					headerActiveCount.classList.remove('text-m-red', 'animate-pulse');
+				}
+			}
+
+			// Add New Task
+			taskForm.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const title = taskTitleInput.value.trim();
+				const category = categoryInput.value;
+				const priority = priorityInput.value;
+				const estimate = parseInt(timeRangeInput.value);
+
+				if (!title) return;
+
+				const newTask = {
+					id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+					title: title,
+					category: category,
+					priority: priority,
+					time: estimate,
+					completed: false,
+					createdAt: new Date().toISOString()
+				};
+
+				tasks.push(newTask);
+				saveTasks();
+				renderTasks();
+
+				// Reset form
+				taskTitleInput.value = '';
+				
+				// Trigger micro-animation on backlog count card
+				telemetryActive.classList.add('scale-110', 'text-m-red');
+				setTimeout(() => {
+					telemetryActive.classList.remove('scale-110', 'text-m-red');
+				}, 300);
+			});
+
+			// Delete Task
+			window.deleteTask = (id) => {
+				const card = document.getElementById(id);
+				if (card) {
+					card.classList.add('opacity-0', '-translate-x-4', 'transition-all', 'duration-300');
+					setTimeout(() => {
+						tasks = tasks.filter(t => t.id !== id);
+						saveTasks();
+						renderTasks();
+					}, 300);
+				}
+			};
+
+			// Toggle Task Completion
+			window.toggleTask = (id) => {
+				const task = tasks.find(t => t.id === id);
+				if (task) {
+					task.completed = !task.completed;
+					
+					// Micro-animation for toggle
+					const card = document.getElementById(id);
+					if (card) {
+						if (task.completed) {
+							card.classList.add('border-success/40', 'opacity-60');
+						}
+					}
+					
+					setTimeout(() => {
+						saveTasks();
+						renderTasks();
+					}, 200);
+				}
+			};
+
+			// Re-calibrate (Edit estimate)
+			window.recalibrateTask = (id) => {
+				const task = tasks.find(t => t.id === id);
+				if (task) {
+					const newTime = prompt(`Re-calibrate estimated duration for: "${task.title}" (minutes):`, task.time);
+					const parse = parseInt(newTime);
+					if (!isNaN(parse) && parse > 0) {
+						task.time = parse;
+						saveTasks();
+						renderTasks();
+					}
+				}
+			};
+
+			// ----------------------------------------------------
+			// 3. UI Rendering Engine
+			// ----------------------------------------------------
+			
+			function renderTasks() {
+				// Filter Logic
+				let filtered = tasks;
+
+				if (activeCategoryFilter !== 'ALL') {
+					filtered = filtered.filter(t => t.category === activeCategoryFilter);
+				}
+
+				if (searchQuery) {
+					filtered = filtered.filter(t => t.title.toLowerCase().includes(searchQuery));
+				}
+
+				// Sort Logic
+				// Incomplete first, sorted by priority (URGENT > HIGH > STANDARD), then complete tasks
+				filtered.sort((a, b) => {
+					if (a.completed !== b.completed) {
+						return a.completed ? 1 : -1;
+					}
+					
+					// Sort by priority value
+					const priorityWeight = { 'URGENT': 3, 'HIGH': 2, 'STANDARD': 1 };
+					const weightA = priorityWeight[a.priority] || 0;
+					const weightB = priorityWeight[b.priority] || 0;
+					
+					if (weightA !== weightB) {
+						return weightB - weightA;
+					}
+					
+					// Finally sort by date
+					return new Date(b.createdAt) - new Date(a.createdAt);
+				});
+
+				itemCountLabel.textContent = filtered.length;
+
+				if (filtered.length === 0) {
+					taskListContainer.innerHTML = `
+						<div class="border border-dashed border-hairline p-12 text-center select-none bg-surface-soft">
+							<p class="font-display text-sm tracking-[1.5px] uppercase text-muted font-bold">NO MATCHING TASKS</p>
+							<p class="text-xs text-muted mt-2 font-light">Modify your search query or filter tabs to find tasks.</p>
+						</div>
+					`;
+					return;
+				}
+
+				let html = '';
+				filtered.forEach(task => {
+					const isUrgent = task.priority === 'URGENT';
+					const isHigh = task.priority === 'HIGH';
+					const isCompleted = task.completed;
+					
+					// Determine border color and indicator
+					let borderStyle = 'border-hairline';
+					let accentLine = '';
+					
+					if (!isCompleted) {
+						if (isUrgent) {
+							borderStyle = 'border-m-red/50 shadow-[0_0_10px_rgba(226,39,24,0.1)]';
+							accentLine = '<div class="absolute left-0 top-0 bottom-0 w-1 bg-m-red animate-pulse"></div>';
+						} else if (isHigh) {
+							borderStyle = 'border-m-blue-light/50';
+							accentLine = '<div class="absolute left-0 top-0 bottom-0 w-1 bg-m-blue-light"></div>';
+						} else {
+							borderStyle = 'border-hairline hover:border-primary-white/40';
+							accentLine = '<div class="absolute left-0 top-0 bottom-0 w-1 bg-muted/30"></div>';
+						}
+					} else {
+						borderStyle = 'border-hairline opacity-50 line-through decoration-muted';
+						accentLine = '<div class="absolute left-0 top-0 bottom-0 w-1 bg-success"></div>';
+					}
+
+					// Time formatting
+					let timeString = `${task.time} MIN`;
+					if (task.time >= 60) {
+						const hrs = Math.floor(task.time / 60);
+						const mins = task.time % 60;
+						timeString = `${hrs} H ${mins > 0 ? mins + 'M' : ''}`;
+					}
+
+					// Priority badge tag
+					let priorityTag = '';
+					if (isUrgent) {
+						priorityTag = `<span class="bg-m-red/10 text-m-red border border-m-red/20 px-2 py-0.5 text-[9px] font-display font-bold tracking-wider rounded-none uppercase animate-pulse">URGENT</span>`;
+					} else if (isHigh) {
+						priorityTag = `<span class="bg-m-blue-light/10 text-m-blue-light border border-m-blue-light/20 px-2 py-0.5 text-[9px] font-display font-bold tracking-wider rounded-none uppercase">HIGH</span>`;
+					} else {
+						priorityTag = `<span class="bg-surface-elevated text-muted border border-hairline px-2 py-0.5 text-[9px] font-display font-light tracking-wider rounded-none uppercase">STANDARD</span>`;
+					}
+
+					html += `
+						<div id="${task.id}" class="relative bg-surface-card border ${borderStyle} p-4 pl-6 flex items-center justify-between gap-4 transition-all duration-300">
+							${accentLine}
+							
+							<!-- Info left side -->
+							<div class="flex-grow min-w-0 space-y-1">
+								<div class="flex items-center space-x-2 flex-wrap gap-y-1">
+									<span class="text-[9px] font-display uppercase tracking-widest text-muted">${task.category}</span>
+									<span>&middot;</span>
+									${priorityTag}
+									<span>&middot;</span>
+									<span class="text-[9px] font-mono text-muted flex items-center">
+										<svg class="w-2.5 h-2.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+										${timeString}
+									</span>
+								</div>
+								
+								<p class="font-body text-sm text-primary-white truncate ${isCompleted ? 'text-muted line-through' : ''}">
+									${task.title}
+								</p>
+							</div>
+
+							<!-- Actions right side -->
+							<div class="flex items-center space-x-2 flex-shrink-0 select-none">
+								<!-- Complete button -->
+								<button 
+									onclick="toggleTask('${task.id}')" 
+									title="${isCompleted ? 'Re-open task' : 'Complete task'}"
+									class="w-8 h-8 flex items-center justify-center border ${isCompleted ? 'border-success bg-success/10 text-success' : 'border-hairline text-muted hover:border-primary-white hover:text-primary-white'} transition-colors cursor-pointer"
+								>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+								</button>
+								
+								<!-- Re-calibrate (Time) button -->
+								${!isCompleted ? `
+								<button 
+									onclick="recalibrateTask('${task.id}')" 
+									title="Re-calibrate duration"
+									class="w-8 h-8 flex items-center justify-center border border-hairline text-muted hover:border-primary-white hover:text-primary-white transition-colors cursor-pointer"
+								>
+									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+								</button>
+								` : ''}
+
+								<!-- Delete button -->
+								<button 
+									onclick="deleteTask('${task.id}')" 
+									title="Delete task"
+									class="w-8 h-8 flex items-center justify-center border border-hairline text-muted hover:border-m-red hover:text-m-red transition-colors cursor-pointer"
+								>
+									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+								</button>
+							</div>
+						</div>
+					`;
+				});
+
+				taskListContainer.innerHTML = html;
+			}
+
+			// Render and calculate telemetry on boot
+			updateTelemetry();
+			renderTasks();
+		});
+	</script>
 </Layout>

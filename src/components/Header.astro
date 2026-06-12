@@ -1,0 +1,50 @@
+---
+import MStripe from './MStripe.astro';
+
+interface Props {
+  activeTab?: string;
+}
+---
+<header class="sticky top-0 z-50 w-full bg-canvas border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <div class="flex items-center">
+      <!-- Custom CSS M Tricolor Slants -->
+      <div class="flex space-x-[3px] -skew-x-20 mr-3 select-none">
+        <div class="w-[5px] h-[22px] bg-m-blue-light"></div>
+        <div class="w-[5px] h-[22px] bg-m-blue-dark"></div>
+        <div class="w-[5px] h-[22px] bg-m-red"></div>
+      </div>
+      <span class="font-display text-2xl font-bold tracking-widest text-primary-white">
+        M<span class="text-body-strong font-light ml-1 font-body text-lg tracking-normal">TRACK</span>
+      </span>
+    </div>
+
+    <!-- Navigation Menu (Desktop) -->
+    <nav class="hidden md:flex items-center space-x-8">
+      <a href="#dashboard" class="font-display text-xs tracking-[1.5px] uppercase font-bold text-primary-white hover:text-m-red transition-colors">
+        DASHBOARD
+      </a>
+      <a href="#task-configurator" class="font-display text-xs tracking-[1.5px] uppercase font-bold text-muted hover:text-primary-white transition-colors">
+        ADD TASK
+      </a>
+      <a href="#active-board" class="font-display text-xs tracking-[1.5px] uppercase font-bold text-muted hover:text-primary-white transition-colors">
+        TASK LIST
+      </a>
+    </nav>
+
+    <!-- Header Stats (Dynamic updates via script in pages/index.astro) -->
+    <div class="flex items-center space-x-6">
+      <div class="text-right hidden sm:block">
+        <div class="text-[10px] font-display uppercase tracking-wider text-muted">COMPLETED</div>
+        <div id="header-completion" class="font-display text-lg font-bold text-primary-white">0%</div>
+      </div>
+      <div class="w-[1px] h-6 bg-hairline hidden sm:block"></div>
+      <div class="text-right">
+        <div class="text-[10px] font-display uppercase tracking-wider text-muted">PENDING</div>
+        <div id="header-active-count" class="font-display text-lg font-bold text-m-red">0</div>
+      </div>
+    </div>
+  </div>
+  <MStripe />
+</header>

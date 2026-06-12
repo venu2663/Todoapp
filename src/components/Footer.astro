@@ -1,0 +1,65 @@
+---
+import MStripe from './MStripe.astro';
+---
+<footer class="w-full bg-canvas border-t border-hairline mt-auto">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+      <!-- Col 1 -->
+      <div>
+        <h4 class="font-display text-sm tracking-[1.5px] uppercase font-bold text-primary-white mb-4">NAVIGATE</h4>
+        <ul class="space-y-2 text-xs font-light text-muted">
+          <li><a href="#dashboard" class="hover:text-primary-white transition-colors">Dashboard Stats</a></li>
+          <li><a href="#task-configurator" class="hover:text-primary-white transition-colors">Add Task Form</a></li>
+          <li><a href="#active-board" class="hover:text-primary-white transition-colors">Task Board List</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 2 -->
+      <div>
+        <h4 class="font-display text-sm tracking-[1.5px] uppercase font-bold text-primary-white mb-4">CATEGORIES</h4>
+        <ul class="space-y-2 text-xs font-light text-muted">
+          <li><span class="hover:text-primary-white">Work Tasks (POWERTRAIN)</span></li>
+          <li><span class="hover:text-primary-white">Personal Tasks (CHASSIS)</span></li>
+          <li><span class="hover:text-primary-white">Study Tasks (AERODYNAMICS)</span></li>
+          <li><span class="hover:text-primary-white">Urgent Tasks (FASTLANE)</span></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div>
+        <h4 class="font-display text-sm tracking-[1.5px] uppercase font-bold text-primary-white mb-4">PRIORITIES</h4>
+        <ul class="space-y-2 text-xs font-light text-muted">
+          <li><span class="hover:text-primary-white">Standard Priority</span></li>
+          <li><span class="hover:text-primary-white">High Priority (M SPORT)</span></li>
+          <li><span class="hover:text-primary-white">Urgent Priority (M TRACK)</span></li>
+          <li><span class="hover:text-primary-white">Live Status Diagnostics</span></li>
+        </ul>
+      </div>
+
+      <!-- Col 4 -->
+      <div>
+        <h4 class="font-display text-sm tracking-[1.5px] uppercase font-bold text-primary-white mb-4">TECHNOLOGY</h4>
+        <ul class="space-y-2 text-xs font-light text-muted">
+          <li><span class="text-primary-white">Astro Engine</span></li>
+          <li><span class="text-primary-white">Tailwind CSS v4 Dynamics</span></li>
+          <li><span class="text-primary-white">LocalStorage Task Save</span></li>
+          <li><span class="text-primary-white">European Engineered Layout</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Divider Line -->
+    <div class="h-[1px] bg-hairline mb-8"></div>
+
+    <!-- Bottom info -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-[11px] text-muted tracking-wide text-center md:text-left max-w-2xl font-light leading-relaxed">
+        &copy; 2026 BMW M TRACK Productivity Suite. All task counts, priority levels, and estimated task durations are displayed to optimize cognitive productivity. Designed for European engineering excellence.
+      </p>
+      <div class="flex items-center space-x-2 select-none">
+        <span class="text-[10px] font-display uppercase tracking-widest text-muted">EDITION</span>
+        <span class="text-[10px] font-display uppercase tracking-widest bg-surface-card px-2 py-0.5 text-primary-white font-bold border border-hairline">M POWER</span>
+      </div>
+    </div>
+  </div>
+</footer>
